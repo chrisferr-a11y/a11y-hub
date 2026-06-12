@@ -1,0 +1,505 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html {
+  font-size: 16px;
+}
+:root{
+  --bg:#f4f5f7;--surface:#fff;--ink:#033c4a;--ink2:#031e28;--ink3:#212425;--border:#fbe9fd;
+  --mono:'IBM Plex Mono',monospace;--sans: 'Public Sans', sans-serif;
+  --c-skip:#D8356a;--c-skip-bg:#ffffff;--c-skip-bd:#fad0de;
+  --c-banner:#0300C7;--c-banner-bg:#eff6ff;
+  --c-nav:#6b0180;--c-nav-bg:#f5f3ff;
+  --c-main:#056d8a;--c-main-bg:#f0fdfa;
+  --c-region:#03a18c;--c-region-bg:#e0f2fe;
+  --c-aside:#027ACA;--c-aside-bg:#ebfaff;
+  --c-footer:#374151;--c-footer-bg:#f9fafb;
+  --c-interactive:#be185d;--c-interactive-bg:#fdf2f8;
+  --c-landmark:#4b0bb1;--c-landmark-bg:#f5f3ff;
+  --c-list:#9d04b5;--c-list-bg:#fbe9fd;--c-list-bd:#fbe9fd;
+  --c-form:#EB0000;--c-form-bg:#eaf7fe;--c-form-bd:#044d6f;
+  --c-live:#0e7490;--c-live-bg:#ecfeff;--c-live-bd:#67e8f9;
+  --c-error:#ad1347;--c-error-bg:#fef2f2;--c-error-bd:#ad1347;
+  --c-break:#ad1347;--c-break-bg:#fef2f7;
+  --c-sr:#031e28;--c-sr-bg:#d4fc84;
+  --c-current:#033c4a;--c-current-bg:#fbe9fd;--c-current-bd:#031e28;
+  --c-caution:#ffffff;--c-caution-bg:#d8356a;--c-caution-bd:#d8356a;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);padding:28px 20px;font-size:1rem;line-height:1.5}
+.wrap{max-width:1440px;margin:0 auto}
+
+.doc-header{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.doc-eyebrow{font-family:var(--mono);font-size:.625rem;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+
+.doc-title{font-size:2rem;font-weight:600;letter-spacing:-0.4px;color:var(--ink);margin-bottom:8px}
+.doc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-family:var(--mono);font-size:.825rem;padding:2px 8px;border-radius:10px;border:1px solid}
+.badge-wcag{border-color:#a7f3d0;color:#065f46;background:#ecfdf5}
+.badge-a11y{border-color:#c4b5fd;color:#5b21b6;background:#f5f3ff}
+.badge-ai{border-color:#fed7aa;color:#9a3412;background:#fff7ed}
+.intro{font-size:.8125rem;color:var(--ink2);line-height:1.65;max-width:900px}
+.intro strong{color:var(--ink);font-weight:500}
+.intro code{font-family:var(--mono);font-size:11px;background:var(--border);padding:1px 4px;border-radius:3px}
+
+.main-grid{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:start}
+
+.sidebar-col{display:flex;flex-direction:column;gap:12px}
+
+.region{border-radius:6px;border:1.5px solid;padding:9px 11px;margin-bottom:7px;position:relative}
+.rl{font-family:var(--mono);font-size:.825rem;font-weight:500;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.rl .tag{font-family:var(--mono);font-size:.825rem;padding:2px 7px;border-radius:3px;font-weight:500;white-space:nowrap}
+.rl .role{font-family:var(--mono);font-size:.825rem;padding:2px 7px;border-radius:10px;border:1px solid;white-space:nowrap}
+.rl code{font-family:var(--mono);font-size: .825rem}
+.rd{font-size:1rem;color:var(--ink2);line-height:1.4}
+.lm-badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:.6825rem;padding:2px 7px;border-radius:10px;border:1px solid var(--c-landmark);color:var(--c-landmark);background:var(--c-landmark-bg);margin-top:5px}
+.lm-badge::before{content:"◈"}
+
+.r-skip{background:var(--c-skip-bg);border-color:var(--c-skip-bd);border-style:dashed}
+.r-skip .tag{background:var(--c-skip);color:#fff}
+.r-skip .rd{color:var(--c-skip)}
+.r-banner{background:var(--c-banner-bg);border-color:var(--c-banner)}
+.r-banner>.rl .tag{background:var(--c-banner);color:#fff}
+.r-banner>.rl .role{border-color:var(--c-banner);color:var(--c-banner)}
+.r-nav{background:var(--c-nav-bg);border-color:var(--c-nav)}
+.r-nav .tag{background:var(--c-nav);color:#fff}
+.r-nav .role{border-color:var(--c-nav);color:var(--c-nav)}
+.r-nav code{color:var(--c-nav)}
+.r-main{background:var(--c-main-bg);border-color:var(--c-main);border-width:2px}
+.r-main>.rl .tag{background:var(--c-main);color:#fff}
+.r-main>.rl .role{border-color:var(--c-main);color:var(--c-main)}
+.r-main>.rl code{color:var(--c-main)}
+.r-section{background:var(--surface);border-color:var(--c-region)}
+.r-section .tag{background:var(--c-region);color:#fff}
+.r-section .role{border-color:var(--c-region);color:var(--c-region)}
+.r-section code{color:var(--c-region)}
+.r-article{background:var(--surface);border-color:var(--c-region)}
+.r-article .tag{background:var(--c-region);color:#fff}
+.r-article .role{border-color:var(--c-region);color:var(--c-region)}
+.r-aside{background:var(--c-aside-bg);border-color:var(--c-aside)}
+.r-aside .tag{background:var(--c-aside);color:#fff}
+.r-aside .role{border-color:var(--c-aside);color:var(--c-aside)}
+.r-footer{background:var(--c-footer-bg);border-color:var(--c-footer)}
+.r-footer>.rl .tag{background:var(--c-footer);color:#fff}
+.r-footer>.rl .role{border-color:var(--c-footer);color:var(--c-footer)}
+.r-footer>.rl code{color:var(--c-footer)}
+.r-interactive{background:var(--c-interactive-bg);border-color:var(--c-interactive);border-style:dashed}
+.r-interactive .tag{background:var(--c-interactive);color:#fff}
+.r-list{background:var(--c-list-bg);border-color:var(--c-list-bd)}
+.r-list .tag{background:var(--c-list);color:#fff}
+.r-list code{color:var(--c-list)}
+.r-form{background:var(--c-form-bg);border-color:var(--c-form-bd)}
+.r-form .tag{background:var(--c-form);color:#fff}
+.r-form code{color:var(--c-form)}
+.r-live{background:var(--c-live-bg);border-color:var(--c-live-bd)}
+.r-live .tag{background:var(--c-live);color:#fff}
+.r-live code{color:var(--c-live)}
+
+.content-row{display:grid;grid-template-columns:1fr 300px;gap:8px;margin-top:8px}
+.h-stack{padding:4px 0 2px;display:flex;flex-direction:column;gap:3px}
+.h-row{display:flex;align-items:center;gap:6px}
+.h-tag{font-family:var(--mono);font-size:.825rem;padding:2px 6px;border-radius:3px;border:1px solid}
+.h-tag.h1{background:#fef9c3;color:#713f12;border-color:#fde047}
+.h-tag.h2{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.h-tag.h3{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.h-label{font-size:1rem;color:var(--ink2)}
+.pl{height:6px;background:var(--border);border-radius:3px;margin:3px 0}
+.focus-note{margin-top:5px;padding:4px 7px;border-radius:4px;background:#fafaf7;border:1px solid var(--border);font-size:.825rem;color:var(--ink2);display:flex;align-items:center;gap:5px}
+.focus-dot{width:7px;height:7px;border-radius:50%;background:var(--c-interactive);flex-shrink:0}
+
+.list-mock{margin-top:5px;padding:5px 8px;border-radius:4px;background:rgba(255,255,255,0.7)}
+.list-mock-item{font-size:1rem;color:var(--ink2);padding:2px 0;display:flex;align-items:center;gap:6px}
+.list-mock-item::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--c-list);flex-shrink:0}
+.list-mock-item.ordered{counter-increment:li}
+.list-mock-item.ordered::before{content:counter(li);background:none;width:auto;height:auto;font-family:var(--mono);font-size:.825rem;color:var(--c-list);font-weight:500}
+.list-counter{counter-reset:li}
+.ol-mock { padding: 5px 8px 5px 1.5rem; }
+.ul-mock { padding: 5px 8px 5px 1.5rem; }
+.clean-list { padding: 5px 8px 5px 1.5rem; }
+.nav-item-current{font-weight:500;color:var(--c-current);background:var(--c-current-bg);border-radius:3px;padding:0 4px}
+.aria-current-tag{font-family:var(--mono);font-size:.825rem;padding:1px 5px;border-radius:3px;background:var(--c-current-bg);color:var(--c-current);border:1px solid var(--c-current-bd);margin-left:4px}
+
+.form-mock{margin-top:6px;padding:7px 9px;border-radius:4px;background:rgba(255,255,255,0.7);display:flex;flex-direction:column;gap:6px}
+.form-field{display:flex;flex-direction:column;gap:2px}
+.form-label{font-family:var(--mono);font-size:1rem;color:var(--c-form);font-weight:500;display:flex;align-items:center;gap:4px}
+.form-required{color:var(--c-error);font-size:1rem}
+.form-input{height:22px;border-radius:3px;border:1px solid var(--c-form-bd);background:var(--surface);padding:0 6px;font-size:.825rem;color:var(--ink2);font-family:var(--sans);width:100%}
+.form-input.error{border-color:var(--c-error);border-width:1.5px;background:var(--c-error-bg)}
+.form-error-msg{font-size:.825rem;color:var(--c-error);display:flex;align-items:center;gap:4px;margin-top:1px}
+.form-error-msg::before{content:"✕";font-size:9px}
+.form-hint{font-size:1rem;color:var(--ink3)}
+.form-submit{margin-top:2px;padding:4px 10px;border-radius:4px;border:1px solid var(--c-interactive);background:var(--c-interactive-bg);font-size:.825rem;font-family:var(--mono);color:var(--c-interactive);cursor:pointer;align-self:flex-start}
+.form-aria-note{font-size:1rem;color:var(--ink3);font-family:var(--mono);padding:3px 6px;background:var(--border);border-radius:3px;margin-top:2px}
+
+.live-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c-live);margin-right:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:0}
+.panel-title{font-size:.825rem;font-weight:600;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+.lm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.lm-item{border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:var(--bg)}
+.lm-item-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.lm-color{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.lm-name{font-family:var(--mono);font-size:.825rem;font-weight:500;color:var(--ink)}
+.lm-role{font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:3px;background:var(--border);color:var(--ink2);margin-left:auto}
+.lm-desc{font-size:1rem;color:var(--ink2);line-height:1.4}
+.lm-note{font-size:1rem;color:var(--ink3);margin-top:3px;font-style:italic}
+
+.sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.sem-item{border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:var(--bg)}
+.sem-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.sem-tag{font-family:var(--mono);font-size:.825rem;padding:2px 6px;border-radius:3px;font-weight:500}
+.sem-desc{font-size:1rem;color:var(--ink2);line-height:1.4}
+.sem-note{font-size:1rem;color:var(--ink3);margin-top:3px;font-style:italic}
+
+.breaks-panel{border:1px solid var(--c-error-bd);border-radius:8px;background:var(--c-break-bg);padding:14px 16px}
+.breaks-panel .panel-title{color:var(--c-break)}
+.breaks-panel .panel-title::before{content:"✕";font-size:12px;color:var(--c-break)}
+.break-list{display:flex;flex-direction:column;gap:8px}
+.break-item{border-radius:6px;border:1px solid var(--c-error-bd);background:var(--surface);padding:8px 10px}
+.break-item-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.break-dot{width:8px;height:8px;border-radius:50%;background:var(--c-error);flex-shrink:0}
+.break-title{font-family:var(--mono);font-size:.825rem;font-weight:500;color:var(--c-break)}
+.break-body{font-size:1rem;color:var(--ink2);line-height:1.4}
+.break-body code{font-family:var(--mono);font-size:.825rem;background:var(--border);padding:1px 4px;border-radius:3px;color:var(--ink)}
+
+.sr-panel{border:1px solid #033c4a;border-radius:8px;background:var(--c-sr-bg);padding:14px 16px}
+.sr-panel .panel-title{color:var(--c-sr)}
+.sr-panel .panel-title::before{content:"🔊";font-size:12px}
+.sr-compare{display:flex;flex-direction:column;gap:8px}
+.sr-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sr-col-label{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px;padding:2px 6px;border-radius:3px;display:inline-block}
+.sr-bad .sr-col-label{background:var(--c-error-bg);color:var(--c-error);border:1px solid var(--c-error-bd)}
+.sr-good .sr-col-label{background:#dcfce7;color:#166534;border:1px solid #009a90}
+.sr-reads{font-family:var(--mono);font-size:.825rem;line-height:1.6;padding:7px 9px;border-radius:4px;border:1px solid var(--border)}
+.sr-bad .sr-reads{background:#fff5f5;color:var(--c-error);border-color:var(--c-error-bd)}
+.sr-good .sr-reads{background:#f0fdf4;color:#166534;border-color:#009a90}
+.sr-context{font-size:1rem;color:var(--ink2);margin-top:5px;font-style:italic;border-top:1px solid var(--border);padding-top:5px}
+
+.aria-caution{border:1px solid var(--c-caution-bd);border-radius:6px;background:var(--c-caution-bg);padding:9px 12px;margin-top:0}
+.aria-caution-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.aria-caution-icon{font-size:1rem;color:var(--surface);}
+.aria-caution-title{font-size:1.25rem;font-weight:800;color:var(--c-caution);font-style:oblique;}
+.aria-caution-body{font-size:1rem;color:var(--surface);line-height:1.5}
+.aria-caution-body code{font-family:var(--mono);font-size:.825rem;background:var(--border);padding:1px 4px;border-radius:3px;color:var(--ink)}
+.aria-rule{margin-top:6px;padding:5px 8px;border-radius:4px;background:#ffffff;font-family:var(--mono);font-size:.825rem;color:#D8356a;border:1px dashed var(--c-caution-bd);line-height:1.5}
+
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.live-card{border:1px solid var(--c-live-bd);border-radius:5px;padding:7px 9px;background:rgba(253, 251, 255, 0.7)}
+.live-card-title{font-family:var(--mono);font-size:.825rem;font-weight:500;color:var(--c-live);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.live-card-desc{font-size:1rem;color:var(--ink2);line-height:1.4}
+.live-example{font-family:var(--mono);font-size:.6825rem;color:var(--c-live);background:var(--c-live-bg);padding:2px 5px;border-radius:3px;margin-top:3px;display:inline-block}
+
+.current-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.current-card{border:1px solid var(--c-current-bd);border-radius:5px;padding:7px 9px;background:rgba(255,255,255,0.7)}
+.current-card-title{font-family:var(--mono);font-size:.825rem;font-weight:500;color:var(--c-current);margin-bottom:3px}
+.current-card-desc{font-size:1rem;color:var(--ink2);line-height:1.4}
+.current-example{font-family:var(--mono);font-size:.6825rem;color:var(--c-current);background:var(--c-current-bg);padding:2px 5px;border-radius:3px;margin-top:3px;display:inline-block}
+
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:.825rem;color:var(--ink2)}
+.legend-swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+.full-width-panels{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Reference: Accessible Page Structure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="wrap">
+    
+    <header class="doc-header">
+      <p class="doc-eyebrow">Fanatic Accessibility Reference</p>
+      <h1 class="doc-title">Accessible Page Structure</h1>
+      
+      <p class="intro">A page built with correct semantic HTML is legible not just to sighted users, but to screen readers, voice control software, and AI agents that need to understand content structure to navigate and act on it.</p> <p>Landmark regions like <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;aside&gt;</code> let assistive technology users jump directly to the part of the page they need, just as sighted users scan visually. Semantic elements like lists, headings, and labelled forms give that same context to all users: a screen reader announces "list, 3 items" before reading items; an AI agent can identify a navigation list vs a content list; a voice control user can say "click the submit button" and have exactly one match. Semantics are the API the page exposes to machines.</p>
+      <br>
+      <p>See the framework below to help visualise page structure, where each semantic item lives, and how machines [including ai agents and  assitive technolgy] read them. </p>
+<br>
+    <div class="main-grid">
+      
+      <main id="main" class="skeleton-col" tabindex="-1">
+
+        <aside class="region r-skip" aria-label="Skip link reference">
+          <p class="rl"><span class="tag">skip link</span><code>&lt;a href="#main"&gt;Skip to main content&lt;/a&gt;</code></p>
+          <p class="rd">First element in &lt;body&gt; · hidden until focused · lets keyboard users bypass repeated navigation</p>
+        </aside>
+
+        <header class="region r-banner">
+          <p class="rl"><span class="tag">&lt;header&gt;</span><span class="role">role="banner"</span></p>
+          <p class="rd">One per page: site identity, logo, top-level navigation</p>
+          <strong class="lm-badge">landmark: banner</strong>
+          
+          <nav class="region r-nav" style="margin-top:8px" aria-label="Primary Blueprint Demonstration">
+            <p class="rl"><span class="tag">&lt;nav&gt;</span><span class="role">role="navigation"</span><code>aria-label="Primary"</code></p>
+            <p class="rd">Label each &lt;nav&gt; uniquely: screen readers list all navigation landmarks by name</p>
+            <strong class="lm-badge">landmark: navigation</strong>
+            
+            <section class="r-list region" style="margin-top:6px;border-width:1px">
+              <h2 class="rl"><span class="tag">&lt;ul&gt;</span><code>role implicit: list</code></h2>
+              <p class="rd">Nav links as a list: announces "list, N items" to screen readers</p>
+              
+              <ul class="nav-list">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" aria-current="page">About <span class="aria-current-tag">aria-current="page"</span></a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </section>
+            <p class="focus-note"><span class="focus-dot"></span>Tab order follows DOM source order, not visual position</p>
+          </nav>
+        </header>
+
+        <section class="region r-main" aria-label="Main Landmark Reference Blueprint">
+          <p class="rl"><span class="tag">&lt;main&gt;</span><span class="role">role="main"</span><code>id="main"</code></p>
+          <p class="rd">Exactly one per page · target of the skip link · wraps all primary content</p>
+          <strong class="lm-badge">landmark: main</strong>
+
+          <section class="region r-section" style="margin-top:8px" aria-labelledby="blueprint-h1">
+            <p class="rl"><span class="tag">&lt;section&gt;</span><span class="role">role="region"</span><code>aria-labelledby="page-h1"</code></p>
+            <p class="rd">Becomes a named landmark only when given an accessible name</p>
+            <strong class="lm-badge">landmark: region (when named)</strong>
+            <div class="h-stack">
+              <div class="h-row"><span class="h-tag h1">&lt;h1&gt;</span><span id="blueprint-h1" class="h-label">Page title: one per page</span></div>
+            </div>
+          </section>
+
+          <div class="content-row">
+            
+            <article class="region r-article" style="margin:0" aria-labelledby="article-blueprint-title">
+              <h2 id="article-blueprint-title" class="rl"><span class="tag">&lt;article&gt;</span></h2>
+              <p class="rd">Self-contained content block</p>
+              
+              <div class="h-stack">
+                <div class="h-row"><span class="h-tag h2">&lt;h2&gt;</span><span class="h-label">Section heading</span></div>
+                <div class="h-row" style="padding-left:12px"><span class="h-tag h3">&lt;h3&gt;</span><span class="h-label">Subsection</span></div>
+              </div>
+              
+              <div style="margin-top:5px" aria-hidden="true">
+                <div class="pl" style="width:95%"></div>
+                <div class="pl" style="width:78%"></div>
+              </div>
+
+              <section class="region r-list" style="margin-top:7px;border-width:1px">
+                <h3 class="rl"><span class="tag">&lt;ul&gt;</span><code>unordered list</code></h3>
+                <p class="rd">Use for items with no meaningful order</p>
+                <ul class="clean-list ul-mock">
+                  <li>Fast page loads</li>
+                  <li>Keyboard navigable</li>
+                  <li>High contrast text</li>
+                </ul>
+              </section>
+
+              <section class="region r-list" style="margin-top:6px;border-width:1px">
+                <h3 class="rl"><span class="tag">&lt;ol&gt;</span><code>ordered list</code></h3>
+                <p class="rd">Use when sequence matters: screen readers announce position</p>
+                <ol class="clean-list ol-mock">
+                  <li>Add landmark regions</li>
+                  <li>Label each &lt;nav&gt;</li>
+                  <li>Test with a screen reader</li>
+                </ol>
+              </section>
+
+              <figure class="region r-form" style="margin-top:7px;border-width:1px">
+                <figcaption class="rl"><span class="tag">&lt;form&gt;</span><code>aria-label="Contact us"</code></figcaption>
+                <p class="rd">Every input needs a &lt;label&gt; · group related fields in &lt;fieldset&gt;</p>
+                <strong class="lm-badge" style="border-color:#fdba74;color:#9a3412;background:#fff7ed">◈ landmark: form (when named)</strong>
+                
+                <form class="form-mock" aria-label="Blueprint Demonstration Contact Form">
+                  <div class="form-field">
+                    <label for="blueprint-name" class="form-label">Name <span class="form-required" aria-hidden="true">*</span></label>
+                    <input id="blueprint-name" class="form-input" type="text" placeholder="Jane Smith" aria-describedby="name-hint" required>
+                    <span id="name-hint" class="form-hint">aria-describedby="name-hint"</span>
+                  </div>
+                  
+                  <div class="form-field">
+                    <label for="blueprint-email" class="form-label">Email <span class="form-required" aria-hidden="true">*</span></label>
+                    <input id="blueprint-email" class="form-input error" type="email" placeholder="jane@" aria-invalid="true" aria-describedby="email-err" required>
+                    <span id="email-err" class="form-error-msg">Enter a valid email address</span>
+                    <span class="form-aria-note">aria-invalid="true" aria-describedby="email-err"</span>
+                  </div>
+                  
+                  <div class="form-field">
+                    <label for="blueprint-msg" class="form-label">Message</label>
+                    <input id="blueprint-msg" class="form-input" type="text" placeholder="Your message…">
+                  </div>
+                  
+                  <div class="alert-banner" role="alert">
+                    <span style="font-family:var(--mono)">role="alert"</span>
+                    <span style="color:var(--ink2)"> announced immediately by screen readers</span>
+                  </div>
+                  
+                  <button type="submit" class="form-submit">Send message</button>
+                </form>
+              </figure>
+
+              <figure class="region r-live" style="margin-top:7px;border-width:1px">
+                <figcaption class="rl"><span class="tag">&lt;div&gt;</span><code>aria-live="polite"</code></figcaption>
+                <p class="rd"><span class="live-pulse" aria-hidden="true"></span>Live region: changes announced without focus moving</p>
+                <div style="margin-top:5px;padding:5px 8px;border-radius:4px;background:rgba(255,255,255,0.7);font-size:.825rem;color:var(--c-live);font-family:var(--mono)" aria-live="polite">
+                  3 results found for "accessibility"
+                </div>
+              </figure>
+
+              <p style="margin-top:6px;padding:4px 7px;border-radius:4px;background:#fafaf7;border:1px dashed var(--border);font-size:.825rem;color:var(--ink2)">
+                &lt;img alt="descriptive text"&gt; · decorative: <code style="font-family:var(--mono)">alt=""</code>
+              </p>
+              
+              <a href="#" class="region r-interactive" style="margin-top:7px;padding:6px 9px">
+                <span class="rl" style="margin-bottom:2px"><span class="tag">interactive</span></span>
+                <span class="rd">&lt;button&gt; / &lt;a href&gt;  [24px × 24px min touch target]</span>
+              </a>
+            </article>
+
+            <aside class="region r-aside" style="margin:0" aria-label="Blueprint Complementary Sidebar">
+              <p class="rl"><span class="tag">&lt;aside&gt;</span><span class="role">role="complementary"</span></p>
+              <p class="rd">Related but not essential content</p>
+              <strong class="lm-badge">landmark: complementary</strong>
+              
+              <nav class="region r-nav" style="margin-top:7px;padding:6px 9px" aria-label="Demonstration Related Links">
+                <p class="rl" style="margin-bottom:2px"><span class="tag">&lt;nav&gt;</span></p>
+                <p class="rd"><code>aria-label="Related"</code></p>
+                <strong class="lm-badge">landmark: navigation</strong>
+              </nav>
+              
+              <section class="region r-list" style="margin-top:6px;border-width:1px;padding:7px 9px">
+                <h3 class="rl"><span class="tag">&lt;ul&gt;</span></h3>
+                <ul class="clean-list ul-mock" style="padding:4px 0 0 1rem">
+                  <li>Related article</li>
+                  <li>Further reading</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="region r-footer">
+          <p class="rl"><span class="tag">&lt;footer&gt;</span><span class="role">role="contentinfo"</span></p>
+          <p class="rd">One per page: copyright, site-wide links, legal info</p>
+          <strong class="lm-badge">landmark: contentinfo</strong>
+          <nav class="region r-nav" style="margin-top:7px;padding:6px 10px" aria-label="Demonstration Footer Navigation">
+            <p class="rl" style="margin-bottom:2px"><span class="tag">&lt;nav&gt;</span><code>aria-label="Footer"</code></p>
+            <strong class="lm-badge">landmark: navigation</strong>
+          </nav>
+        </footer>
+
+        <ul class="legend" aria-label="Diagram color legend">
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-banner);border:1px solid var(--c-banner)"></div>banner</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-nav);border:1px solid var(--c)"></div>navigation</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-main);border:1.5px solid var(--c-main)"></div>main</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-region);border:1px solid var(--c-region)"></div>section / article</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-aside);border:1px solid var(--c-aside)"></div>complementary</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-footer);border:1px solid var(--c-footer)"></div>contentinfo</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-list);border:1px solid var(--c-list)"></div>lists</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-form);border:1px solid var(--c-form-bd)"></div>form</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-live);border:1px solid var(--c-live-bd)"></div>live region</li>
+          <li class="legend-item"><div class="legend-swatch" style="background:var(--c-landmark);border:1px solid var(--c-landmark)"></div>◈ landmark</li>
+        </ul>
+      </main>
+
+      <div class="sidebar-col">
+
+        <section class="aria-caution" aria-labelledby="rule-title">
+          <div class="aria-caution-head">
+            <span class="aria-caution-icon" aria-hidden="true">⚠</span>
+            <h2 id="rule-title" class="aria-caution-title">First rule of ARIA: don't use ARIA</h2>
+          </div>
+          <p class="aria-caution-body">ARIA fills gaps that native HTML can't cover. But adding it to elements that already have semantic meaning often makes things worse, not better.</p>
+          <p class="aria-rule">Use native HTML first.<br>Add ARIA only when HTML has no equivalent.</p>
+        </section>
+
+        <section class="panel sr-panel" aria-labelledby="sr-title">
+          <h2 id="sr-title" class="panel-title">What a screen reader hears</h2>
+          <div class="sr-compare">
+            <dl class="sr-row">
+              <div class="sr-bad">
+                <dt class="sr-col-label">Without semantics</dt>
+                <dd class="sr-reads">"div ... div ... div ... div ... click here ... div"</dd>
+              </div>
+              <div class="sr-good">
+                <dt class="sr-col-label">With semantics</dt>
+                <dd class="sr-reads">"Navigation, banner landmark ... list, 4 items ... link, Home ... link, About, current page"</dd>
+              </div>
+            </dl>
+            <p class="sr-context">Nav list with aria-current="page" on active item</p>
+          </div>
+        </section>
+
+        <section class="panel breaks-panel" aria-labelledby="breaks-title">
+          <h2 id="breaks-title" class="panel-title">What breaks without this</h2>
+          <dl class="break-list">
+            <div class="break-item">
+              <div class="break-item-head"><div class="break-dot" aria-hidden="true"></div><dt class="break-title">No skip link</dt></div>
+              <dd class="break-body">Keyboard users must tab through every nav item on every page load. A 20-item nav = 20 tabs before reaching content.</dd>
+            </div>
+            <div class="break-item">
+              <div class="break-item-head"><div class="break-dot" aria-hidden="true"></div><dt class="break-title">Missing or wrong &lt;label&gt;</dt></div>
+              <dd class="break-body">Screen reader announces "edit text" with no context. Voice control users can't target the field by name. Placeholder text disappears on input.</dd>
+            </div>
+            <div class="break-item">
+              <div class="break-item-head"><div class="break-dot" aria-hidden="true"></div><dt class="break-title">No aria-invalid on errors</dt></div>
+              <dd class="break-body">Form validation errors appear visually but screen readers never announce them. User submits broken form repeatedly, confused why it fails.</dd>
+            </div>
+          </dl>
+        </section>
+
+      </div>
+    </div>
+
+    <footer class="full-width-panels" aria-label="Accessibility Attribute Glossary">
+
+      <article class="panel" aria-labelledby="live-regions-heading">
+        <h2 id="live-regions-heading" class="panel-title" style="color:var(--c-live)">
+          aria-live regions: announce dynamic content
+        </h2>
+        <p style="font-size:1rem;color:var(--ink2);margin-bottom:10px;line-height:1.5">Use live regions when content updates on the page without a full reload and users need to know about it.</p>
+        
+        <ul class="live-grid">
+          <li class="live-card">
+            <h3 class="live-card-title">aria-live="polite"</h3>
+            <p class="live-card-desc">Waits until the user is idle before announcing. Use for non-urgent updates: search results, filter changes, cart totals, status messages.</p>
+            <span class="live-example" aria-hidden="true">aria-live="polite"</span>
+          </li>
+          <li class="live-card">
+            <h3 class="live-card-title">aria-live="assertive"</h3>
+            <p class="live-card-desc">Interrupts the user immediately. Use sparingly — only for critical errors or time-sensitive alerts. Interrupting mid-sentence is jarring.</p>
+            <span class="live-example" aria-hidden="true">aria-live="assertive"</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="panel" aria-labelledby="current-heading">
+        <h2 id="current-heading" class="panel-title" style="color:var(--c-current)">
+          aria-current: where am I?
+        </h2>
+        <p style="font-size:1rem;color:var(--ink2);margin-bottom:10px;line-height:1.5">Use <code>aria-current</code> to tell assistive technology which item in a set represents the user's current context.</p>
+        
+        <ul class="current-grid">
+          <li class="current-card">
+            <h3 class="current-card-title">aria-current="page"</h3>
+            <p class="current-card-desc">The currently active page in a nav. Screen reader announces "About, link, current page." Most common use case.</p>
+            <span class="current-example" aria-hidden="true">&lt;a aria-current="page"&gt;About&lt;/a&gt;</span>
+          </li>
+          <li class="current-card">
+            <h3 class="current-card-title">aria-current="step"</h3>
+            <p class="current-card-desc">The active step in a multi-step form or wizard. Announces which step the user is on without relying on visual position alone.</p>
+            <span class="current-example" aria-hidden="true">&lt;li aria-current="step"&gt;Review&lt;/li&gt;</span>
+          </li>
+        </ul>
+      </article>
+
+    </footer>
+  </div>
+
+</body>
+</html>
